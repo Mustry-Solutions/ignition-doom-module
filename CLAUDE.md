@@ -189,6 +189,7 @@ ops/fresh.sh                    # unattended dev gateway on :9188
 # A second checkout (worktree) beside it: CONTAINER_NAME=mdoom-b TIMESCALE_CONTAINER_NAME=mdoom-b-db
 #   GATEWAY_HTTP_PORT=9288 GATEWAY_HTTPS_PORT=9243 TIMESCALE_PORT=5588 ops/fresh.sh
 # Never tear down a container another checkout owns: `docker inspect <name>` shows its mounts.
+# The ops scripts refuse to run in a git worktree unless CONTAINER_NAME is set.
 ops/deploy.sh                   # reload a new build
 ops/e2e.sh [--fresh|--no-deploy] # Playwright suite (e2e/), what CI runs on 8.3.6 and, informationally, :latest
 ops/fetch-hexen-demo.sh; ops/fetch-freedoom.sh   # dev fixtures into engine/build/ (gitignored); fresh.sh seeds them

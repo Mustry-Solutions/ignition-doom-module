@@ -1,0 +1,29 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "iconPath": ".t3/icon.svg",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Build and test",
+      "command": "./gradlew build",
+      "icon": "test"
+    },
+    {
+      "name": "Recreate dev gateway (wipes data)",
+      "command": "ops/fresh.sh",
+      "icon": "play",
+      "previewUrl": "http://localhost:9188/data/perspective/client/verify"
+    },
+    {
+      "name": "Redeploy to running gateway",
+      "command": "ops/deploy.sh",
+      "icon": "build",
+      "previewUrl": "http://localhost:9188/data/perspective/client/verify"
+    },
+    {
+      "name": "E2E",
+      "command": "ops/e2e.sh --no-deploy",
+      "icon": "debug"
+    }
+  ]
+}
