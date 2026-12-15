@@ -21,14 +21,7 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<img src="docs/images/control-room.gif" alt="The control room demo: the marine turns and fires from tag toggles, then the line stops, the alarm goes active and the game pauses.">
-
 </div>
-
-*Ten seconds of the demo project. A tag toggle turns the marine and fires the
-shotgun; stopping the line raises an alarm, and `state.paused` freezes the
-game until someone acknowledges it. The trend is the marine's health, in a
-real historian.*
 
 A free Perspective component that runs Doom inside your SCADA. And Heretic.
 And, with your own data, Hexen and Strife: the whole Chocolate Doom family
@@ -37,6 +30,13 @@ health lands in your historian next to the pump pressures. Two operators can
 deathmatch each other through the gateway.
 
 It is of no industrial value whatsoever. That is the point.
+
+![The control room demo: the marine turns and fires from tag toggles, then the line stops, the alarm goes active and the game pauses.](docs/images/control-room.gif)
+
+*Ten seconds of the demo project. A tag toggle turns the marine and fires the
+shotgun; stopping the line raises an alarm, and `state.paused` freezes the
+game until someone acknowledges it. The trend is the marine's health, in a
+real historian.*
 
 - Ignition **8.3.6+**, Perspective
 - One component: `Doom`, under the `Mustry Solutions` palette category.
