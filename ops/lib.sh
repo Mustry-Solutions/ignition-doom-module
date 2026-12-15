@@ -40,6 +40,16 @@ fi
 GATEWAY_HTTP_PORT="${GATEWAY_HTTP_PORT:-9188}"
 # Container names are overridable (with the ports) so two checkouts, e.g. a
 # worktree next to main, can each run their own gateway. Exported for compose.
+# A linked worktree without overrides would clash with the main checkout's
+# containers after a full build, and e2e --no-deploy would quietly test the
+# main checkout's gateway, so stop before either happens.
+if [[ -z "${CONTAINER_NAME:-}" ]] &&
+   [[ "$(git -C "${PROJECT_ROOT}" rev-parse --path-format=absolute --git-dir 2>/dev/null)" != \
+      "$(git -C "${PROJECT_ROOT}" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" ]]; then
+  echo "This is a git worktree: give its gateway its own containers and ports, e.g." >&2
+  echo "  CONTAINER_NAME=mdoom-b TIMESCALE_CONTAINER_NAME=mdoom-b-db GATEWAY_HTTP_PORT=9288 GATEWAY_HTTPS_PORT=9243 TIMESCALE_PORT=5588 $0" >&2
+  exit 1
+fi
 export CONTAINER_NAME="${CONTAINER_NAME:-mdoom-ignition}"
 export TIMESCALE_CONTAINER_NAME="${TIMESCALE_CONTAINER_NAME:-mdoom-timescaledb}"
 GATEWAY_URL="http://localhost:${GATEWAY_HTTP_PORT}"

@@ -9,13 +9,13 @@
       "icon": "test"
     },
     {
-      "name": "Fresh dev gateway",
+      "name": "Recreate dev gateway (wipes data)",
       "command": "ops/fresh.sh",
       "icon": "play",
       "previewUrl": "http://localhost:9188/data/perspective/client/verify"
     },
     {
-      "name": "Deploy to gateway",
+      "name": "Redeploy to running gateway",
       "command": "ops/deploy.sh",
       "icon": "build",
       "previewUrl": "http://localhost:9188/data/perspective/client/verify"
