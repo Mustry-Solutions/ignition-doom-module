@@ -1,6 +1,27 @@
-# Mustry Doom
+<div align="center">
 
-**Can it run Doom? Your Ignition gateway can.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+  <img src="docs/assets/logo.svg" alt="Mustry Doom" width="400">
+</picture>
+
+<p><strong>Can it run Doom? Your Ignition gateway can.</strong></p>
+
+<p>
+  <a href="https://github.com/Mustry-Solutions/ignition-doom-module/actions/workflows/ci.yml"><img src="https://github.com/Mustry-Solutions/ignition-doom-module/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Mustry-Solutions/ignition-doom-module/releases/latest"><img src="https://img.shields.io/github/v/release/Mustry-Solutions/ignition-doom-module" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--only-blue" alt="License: GPL-2.0-only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Ignition-8.3.6%2B-blue" alt="Ignition 8.3.6+"></a>
+</p>
+
+<p>
+  <a href="https://github.com/Mustry-Solutions/ignition-doom-module/releases/latest">Download</a> ·
+  <a href="#the-demo-project">Demo project</a> ·
+  <a href="#five-minute-tour">Five minute tour</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+</div>
 
 A free Perspective component that runs Doom inside your SCADA. And Heretic.
 And, with your own data, Hexen and Strife: the whole Chocolate Doom family
@@ -262,7 +283,7 @@ provider that creates its own tags, a Jetty WebSocket servlet mounted through
 the gateway's data directory, module signing, tag-driven signed releases, and
 an end-to-end test suite that boots a real gateway in Docker. If you are
 reading the source to learn the SDK, start with
-[docs/ignition-8.3-sdk-notes.md](docs/ignition-8.3-sdk-notes.md) — the facts
+[docs/ignition-8.3-sdk-notes.md](docs/ignition-8.3-sdk-notes.md): the facts
 that cost us the most time, written down.
 
 Our commercial modules for Ignition 8.3. Each one runs in full under

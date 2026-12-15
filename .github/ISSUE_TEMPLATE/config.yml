@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reference
+    url: https://github.com/Mustry-Solutions/ignition-doom-module/blob/main/docs/reference.md
+    about: Architecture, every prop, the tag model, building from source and the tests.
+  - name: Paid work and other modules
+    url: https://mustrysolutions.com/contact-us
+    about: Mustry Solutions builds Ignition systems and modules, both as products and to order.

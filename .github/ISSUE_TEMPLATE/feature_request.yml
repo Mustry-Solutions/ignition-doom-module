@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a new prop, control, telemetry value or other change to the component or the module.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [reference](https://github.com/Mustry-Solutions/ignition-doom-module/blob/main/docs/reference.md) first: the prop or tag may already exist.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: What you are trying to do in Ignition, and what is missing or in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: The prop, tag, event or behaviour you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried instead
+      description: Workarounds with bindings, scripts or the existing props, if any.
+    validations:
+      required: false
