@@ -1,6 +1,34 @@
-# Mustry Doom
+<div align="center">
 
-**Can it run Doom? Your Ignition gateway can.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
+  <img src="docs/assets/logo.svg" alt="Mustry Doom" width="400">
+</picture>
+
+<p><strong>Can it run Doom? Your Ignition gateway can.</strong></p>
+
+<p>
+  <a href="https://github.com/Mustry-Solutions/ignition-doom-module/actions/workflows/ci.yml"><img src="https://github.com/Mustry-Solutions/ignition-doom-module/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Mustry-Solutions/ignition-doom-module/releases/latest"><img src="https://img.shields.io/github/v/release/Mustry-Solutions/ignition-doom-module" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--2.0--only-blue" alt="License: GPL-2.0-only"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/Ignition-8.3.6%2B-blue" alt="Ignition 8.3.6+"></a>
+</p>
+
+<p>
+  <a href="https://github.com/Mustry-Solutions/ignition-doom-module/releases/latest">Download</a> ·
+  <a href="#the-demo-project">Demo project</a> ·
+  <a href="#five-minute-tour">Five minute tour</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<img src="docs/images/control-room.gif" alt="The control room demo: the marine turns and fires from tag toggles, then the line stops, the alarm goes active and the game pauses.">
+
+</div>
+
+*Ten seconds of the demo project. A tag toggle turns the marine and fires the
+shotgun; stopping the line raises an alarm, and `state.paused` freezes the
+game until someone acknowledges it. The trend is the marine's health, in a
+real historian.*
 
 A free Perspective component that runs Doom inside your SCADA. And Heretic.
 And, with your own data, Hexen and Strife: the whole Chocolate Doom family
@@ -9,13 +37,6 @@ health lands in your historian next to the pump pressures. Two operators can
 deathmatch each other through the gateway.
 
 It is of no industrial value whatsoever. That is the point.
-
-![The control room demo: the marine turns and fires from tag toggles, then the line stops, the alarm goes active and the game pauses.](docs/images/control-room.gif)
-
-*Ten seconds of the demo project. A tag toggle turns the marine and fires the
-shotgun; stopping the line raises an alarm, and `state.paused` freezes the
-game until someone acknowledges it. The trend is the marine's health, in a
-real historian.*
 
 - Ignition **8.3.6+**, Perspective
 - One component: `Doom`, under the `Mustry Solutions` palette category.
