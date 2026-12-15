@@ -1,0 +1,84 @@
+name: Bug report
+description: The game does not start, a prop or tag does nothing, saves, telemetry or deathmatch misbehave, or the module fails on the gateway.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste content from customer projects. Reduce the problem to a small view, or to the demo project.
+
+        Never attach a registered IWAD (doom.wad, doom2.wad, heretic.wad, hexen.wad, strife1.wad, ...). Name the file instead.
+  - type: input
+    id: version
+    attributes:
+      label: Mustry Doom version
+      description: As listed under Gateway, Config, Modules.
+      placeholder: "0.3.1"
+    validations:
+      required: true
+  - type: input
+    id: ignition-version
+    attributes:
+      label: Ignition version
+      placeholder: "8.3.6"
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      description: The value of `config.game`.
+      multiple: true
+      options:
+        - Doom
+        - Heretic
+        - Hexen
+        - Strife
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Starting or rendering the game
+        - Keyboard and mouse
+        - Tag-bound controls or state.paused
+        - "[Doom] tag provider and telemetry"
+        - Save games
+        - Deathmatch relay
+        - Your own WADs (config.iwad, config.pwads)
+        - Demo project
+        - Installing the module
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      description: Where the Perspective session runs.
+      placeholder: Chrome 131 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include errors from the browser console and from the gateway log.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The props you set, the bindings, and the steps in the session. A view.json of a small view also works.
+    validations:
+      required: false
