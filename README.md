@@ -283,7 +283,7 @@ provider that creates its own tags, a Jetty WebSocket servlet mounted through
 the gateway's data directory, module signing, tag-driven signed releases, and
 an end-to-end test suite that boots a real gateway in Docker. If you are
 reading the source to learn the SDK, start with
-[docs/ignition-8.3-sdk-notes.md](docs/ignition-8.3-sdk-notes.md) — the facts
+[docs/ignition-8.3-sdk-notes.md](docs/ignition-8.3-sdk-notes.md): the facts
 that cost us the most time, written down.
 
 Our commercial modules for Ignition 8.3. Each one runs in full under
