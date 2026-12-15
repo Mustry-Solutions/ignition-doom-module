@@ -7,7 +7,7 @@ body:
       value: |
         Do not paste content from customer projects. Reduce the problem to a small view, or to the demo project.
 
-        Never attach a registered IWAD (doom.wad, doom2.wad, heretic.wad, hexen.wad, strife1.wad, ...). Name the file instead.
+        Never attach commercial game data (doom.wad, doom2.wad, heretic.wad, hexen.wad, strife1.wad, voices.wad, ...). Name the file instead.
   - type: input
     id: version
     attributes:
