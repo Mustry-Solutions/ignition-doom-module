@@ -29,29 +29,15 @@ has already passed for it; the release build signs rather than re-testing.
 
 ## Dry run
 
-**Actions → Release → Run workflow** with `dry_run` on builds and signs
-without publishing and uploads the signed `.modl` as a workflow artifact.
-Use it once after adding the secrets, before the first real tag.
+A manual Release run uploads the unsigned module without publishing.
 
 ## Signing secrets
 
-Signing runs only in the Release workflow. The five secrets are
-**organisation secrets** of Mustry-Solutions with a "selected repositories"
-policy; a new module repo must be added to each secret's repository list
-(**Organisation → Settings → Secrets and variables → Actions → the secret →
-Repository access**) or the release fails at the signing step. The names:
+Only a pushed release tag uses DigiCert KeyLocker. The release builds unsigned,
+then signs each tested `.modl` once and verifies its contents. Ignition requires
+a signature for each file inside the module. Manuals and other downloads stay
+outside this step. CI and manual dry runs use no DigiCert signatures.
 
-| Secret | What |
-|---|---|
-| `SIGNING_KEYSTORE_B64` | Base64 of the signing keystore (`.p12`/`.jks`): `base64 -i keystore.p12` |
-| `SIGNING_CERT_B64` | Base64 of the certificate chain (`.pem` or `.p7b`) |
-| `SIGNING_KEYSTORE_PASSWORD` | Keystore password |
-| `SIGNING_CERT_ALIAS` | Key alias inside the keystore |
-| `SIGNING_CERT_PASSWORD` | Key password (often the same as the keystore password) |
-
-If any is missing the release fails fast and names them. The signing
-material is never committed; the self-signed keystore under `ops/signing/`
-is for the dev gateway only.
-
-The same Mustry certificate signs every Mustry module, so a gateway that has
-accepted one already trusts this one.
+The signing action needs the organisation secrets `SM_HOST`, `SM_API_KEY`,
+`SM_CLIENT_CERT_FILE_B64`, `SM_CLIENT_CERT_PASSWORD` and `SM_KEYPAIR_ALIAS`.
+A run that already reached signing refuses another attempt for the same target.
