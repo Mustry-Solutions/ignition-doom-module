@@ -4,13 +4,7 @@ name: Release
 # then publishes a GitHub Release with the signed .modl attached and the
 # matching CHANGELOG section as the notes. The tag drives the module version.
 #
-# Required repo secrets (Settings → Secrets and variables → Actions):
-#   SIGNING_KEYSTORE_B64       base64 of the signing keystore (.p12/.jks)
-#   SIGNING_CERT_B64           base64 of the certificate chain (.pem/.p7b)
-#   SIGNING_KEYSTORE_PASSWORD  keystore password
-#   SIGNING_CERT_ALIAS         key alias inside the keystore
-#   SIGNING_CERT_PASSWORD      key password (often == keystore password)
-# See RELEASING.md.
+# Only a pushed release tag uses DigiCert. Manual builds stay unsigned.
 
 on:
   push:
@@ -20,15 +14,12 @@ on:
     inputs:
       version:
         description: 'Version to stamp (dry-run only; no tag involved)'
-        default: '0.0.0-test'
+        default: '0.0.0'
         type: string
-      dry_run:
-        description: 'Build + sign only, no GitHub Release'
-        default: true
-        type: boolean
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   release:
@@ -39,6 +30,8 @@ jobs:
 
       - name: Derive version + publish flag
         id: ver
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             version="${GITHUB_REF_NAME#v}"
@@ -50,8 +43,9 @@ jobs:
             echo "version=$version" >> "$GITHUB_OUTPUT"
             echo "publish=true" >> "$GITHUB_OUTPUT"
           else
-            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
-            echo "publish=${{ !inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+            [[ "$INPUT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            echo "version=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Set up JDK 17
@@ -69,52 +63,28 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', 'web/package-lock.json') }}
           restore-keys: gradle-${{ runner.os }}-
 
-      - name: Decode signing material
-        env:
-          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
-          CERT_B64: ${{ secrets.SIGNING_CERT_B64 }}
-        run: |
-          if [ -z "$KEYSTORE_B64" ] || [ -z "$CERT_B64" ]; then
-            echo "::error::Signing secrets missing. Add SIGNING_KEYSTORE_B64, SIGNING_CERT_B64, SIGNING_KEYSTORE_PASSWORD, SIGNING_CERT_ALIAS, SIGNING_CERT_PASSWORD (see RELEASING.md)."
-            exit 1
-          fi
-          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/keystore.p12"
-          printf '%s' "$CERT_B64" | base64 -d > "$RUNNER_TEMP/cert.pem"
-
-      # `build` runs jest + JUnit via `check`. The e2e job already passed on
-      # main for the tagged commit; the release build signs rather than
-      # booting another gateway.
-      - name: Build & sign the module
+      - name: Build and test the unsigned module
         env:
           ORG_GRADLE_PROJECT_org.gradle.java.installations.auto-download: "false"
         run: |
           ./gradlew clean build --no-daemon --stacktrace \
-            -PreleaseVersion="${{ steps.ver.outputs.version }}" \
-            -Pignition.signing.keystoreFile="$RUNNER_TEMP/keystore.p12" \
-            -Pignition.signing.keystorePassword="${{ secrets.SIGNING_KEYSTORE_PASSWORD }}" \
-            -Pignition.signing.certFile="$RUNNER_TEMP/cert.pem" \
-            -Pignition.signing.certAlias="${{ secrets.SIGNING_CERT_ALIAS }}" \
-            -Pignition.signing.certPassword="${{ secrets.SIGNING_CERT_PASSWORD }}"
+            -PreleaseVersion="${{ steps.ver.outputs.version }}"
 
-      - name: Locate the signed .modl
+      - name: Locate the tested module
         id: modl
         run: |
-          f="$(find build -maxdepth 1 -name '*.modl' ! -name '*.unsigned.modl' | head -1)"
-          if [ -z "$f" ]; then echo "::error::no signed .modl produced"; exit 1; fi
+          shopt -s nullglob
+          files=(build/*.unsigned.modl)
+          [[ ${#files[@]} == 1 ]]
+          f=${files[0]}
           echo "path=$f" >> "$GITHUB_OUTPUT"
+          echo "signed=${f%.unsigned.modl}.modl" >> "$GITHUB_OUTPUT"
 
-      - name: Verify the signature
-        run: |
-          names="$(unzip -l "${{ steps.modl.outputs.path }}")"
-          echo "$names" | grep -q 'certificates.p7b' && echo "$names" | grep -q 'signatures.properties' \
-            && echo "signature present" \
-            || (echo "::error::.modl is not signed"; exit 1)
-
-      - name: Upload signed .modl (dry run)
+      - name: Upload unsigned .modl (dry run)
         if: ${{ steps.ver.outputs.publish != 'true' }}
         uses: actions/upload-artifact@v7
         with:
-          name: signed-modl-${{ steps.ver.outputs.version }}
+          name: unsigned-modl-${{ steps.ver.outputs.version }}
           path: ${{ steps.modl.outputs.path }}
           if-no-files-found: error
 
@@ -125,6 +95,17 @@ jobs:
         if: ${{ steps.ver.outputs.publish == 'true' }}
         run: python3 ops/changelog-notes.py "${{ steps.ver.outputs.version }}" > "$RUNNER_TEMP/notes.md"
 
+      - name: Sign and verify the tested Ignition module
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+        uses: Mustry-Solutions/.github/actions/sign-modules@7630616e9743c01f2c955c2069a969d4146ad327
+        with:
+          directory: build
+          host: ${{ secrets.SM_HOST }}
+          api-key: ${{ secrets.SM_API_KEY }}
+          client-cert: ${{ secrets.SM_CLIENT_CERT_FILE_B64 }}
+          client-password: ${{ secrets.SM_CLIENT_CERT_PASSWORD }}
+          alias: ${{ secrets.SM_KEYPAIR_ALIAS }}
+
       - name: Publish GitHub Release
         if: ${{ steps.ver.outputs.publish == 'true' }}
         env:
@@ -134,6 +115,6 @@ jobs:
             --title "v${{ steps.ver.outputs.version }}" \
             --notes-file "$RUNNER_TEMP/notes.md" \
             --draft \
-            "${{ steps.modl.outputs.path }}" \
+            "${{ steps.modl.outputs.signed }}" \
             build/Mustry-Doom-Demo-Project.zip
           gh release edit "$GITHUB_REF_NAME" --draft=false

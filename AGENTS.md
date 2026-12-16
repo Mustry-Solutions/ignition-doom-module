@@ -1,4 +1,4 @@
-# CLAUDE.md
+# AGENTS.md
 
 Ignition 8.3 Perspective module with ONE component: Doom (Chocolate Doom →
 WebAssembly). `config.game` also runs Heretic, Hexen and Strife, built from
